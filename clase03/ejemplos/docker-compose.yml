@@ -1,0 +1,61 @@
+services:
+
+  mongodb:
+    image: mongo:7
+    volumes:
+      - mongo_vol:/data/db
+    networks:
+      - data
+
+  mongodb-jwt:
+    image: mongo:7
+    volumes:
+      - mongo_vol2:/data/db
+    networks:
+      - front
+    
+    
+  jwt-server:
+    build: ./jwt
+    environment:
+      MONGO_URI: "mongodb://mongodb-jwt:27017"
+      PRIVATE_PATH: "/tmp/private.pem"
+      PUBLIC_PATH: "/tmp/private.pem"
+    ports:
+      - "8002:8000"
+    volumes:
+      - ./tmp:/tmp
+    networks:
+      - front    
+
+  back:
+    build: ./back
+    environment:
+      MONGO_URI: "mongodb://mongodb:27017"
+      JWT_ALGORITHM: RS256
+      PUBLIC_PATH: "/tmp/public.pem"
+    volumes:
+      - ./tmp:/tmp
+    networks:
+      - data
+      - back
+
+  front: 
+    build: ./front
+    environment:
+      BASE_URL: "http://back:8000"
+      BASE_URL_JWT: "http://jwt-server:8000"
+    ports:
+      - "8001:8000"
+    networks:
+      - front
+      - back
+
+volumes:
+  mongo_vol:
+  mongo_vol2:
+
+networks:
+  data:
+  back:
+  front:
