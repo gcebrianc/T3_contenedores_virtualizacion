@@ -259,7 +259,7 @@ Un cluster de kubernetes se compone de dos tipos de nodos:
 
     kubectl create secret docker-registry mi-registry --docker-username=user --docker-password=password --docker-email=email --docker-server=string
 
-    kubectl create secret docker-registry mi-registry --docker-username=joseagcv --docker-password=dckr_pat_Ifu40jZOiDSmK3zbIrdHF1Um_MQ --docker-email=joseagcv@gmail.com --docker-server=https://index.docker.io/v1/
+    kubectl create secret docker-registry mi-registry --docker-username= --docker-password= --docker-email=joseagcv@gmail.com --docker-server=https://index.docker.io/v1/
 
     Luego en el pod hay que poner a la altura de containers:
 
