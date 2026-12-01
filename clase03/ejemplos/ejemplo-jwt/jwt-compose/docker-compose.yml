@@ -1,0 +1,26 @@
+
+services:
+  api: 
+    build: ./jwt-app-hs256
+    ports:
+      - "8000:8000"
+    environment:
+      MONGO_URI: "mongodb://mongo:27017/"
+      JWT_SECRET: "CozdeLZoxCTSJR7jGDVkug8oJ3oifXVqGPEVG9/1kaI="
+      JWT_ALGORITHM: "HS256"
+    depends_on:
+      - mongo
+
+  mongo:
+      image: mongo:7
+      container_name: monguito      
+      ports:
+      - "27017:27017"
+      volumes:
+      - mongo_data:/data/db
+
+volumes:
+  mongo_data:
+
+
+

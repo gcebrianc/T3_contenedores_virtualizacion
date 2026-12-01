@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Nueva mascota</title>
+</head>
+
+<body>
+
+<h1>Nueva mascota</h1>
+
+<form method="post" action="/character/create">
+
+    <div>
+        <label>Puntos de vida</label>
+        <input
+            type="number"
+            name="hitpoints"
+            required
+        >
+    </div>
+
+    <div>
+        <label>Número de vidas</label>
+        <input
+            type="number"
+            name="num_lives"
+            required
+        >
+    </div>
+
+    <div>
+        <label>Daño por cada ataque</label>
+        <input
+            type="number"
+            name="damage_per_attack"
+            min="1"
+            required
+        >
+    </div>
+
+    <button type="submit">
+        Crear
+    </button>
+
+</form>
+
+<p>
+    <a href="/mascotas">
+        Volver
+    </a>
+</p>
+
+</body>
+</html>

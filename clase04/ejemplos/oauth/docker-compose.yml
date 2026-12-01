@@ -1,0 +1,16 @@
+services:
+
+  keycloak:
+    image: quay.io/keycloak/keycloak
+    command: start-dev
+    environment:
+      KC_BOOTSTRAP_ADMIN_USERNAME: "admin"
+      KC_BOOTSTRAP_ADMIN_PASSWORD: "admin"
+    ports:
+      - "8080:8080"
+
+  mongo:
+    image: mongo:7
+    ports:
+      - "27017:27017"
+

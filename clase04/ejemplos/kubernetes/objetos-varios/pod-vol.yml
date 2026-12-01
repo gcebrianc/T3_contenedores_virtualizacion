@@ -1,0 +1,21 @@
+apiVersion: v1
+kind: Pod
+metadata:
+  name: java-app
+  labels:
+    app: java-app
+
+spec:
+  containers:
+    - name:  mi-nginx
+      image: nginx
+      ports:
+        - containerPort: 80
+      env:
+      volumeMounts:
+        - name: host-volumes
+          mountPath: /app/data
+  volumes:
+    - name: host-volumes
+      hostPath: 
+        path: /Users/joseagcv/PontIA/Clases/IA0226/clase04/ejemplo/kubernetes/objetos-varios/hello

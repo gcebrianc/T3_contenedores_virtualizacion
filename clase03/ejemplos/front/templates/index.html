@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Productos</title>
+</head>
+
+<body>
+
+    <h1>Productos</h1>
+
+    <div id="productos">
+        Cargando...
+    </div>
+
+    <script>
+        async function cargarProductos() {
+            const contenedor = document.getElementById("productos");
+
+            try {
+                const response = await fetch(
+                    "/productos"
+                );
+
+                if (!response.ok) {
+                    throw new Error("Error HTTP: " + response.status);
+                }
+
+                const productos = await response.json();
+
+                contenedor.innerHTML = "";
+
+                for (const producto of productos) {
+                    const elemento = document.createElement("div");
+
+                    elemento.innerHTML = `
+                        <h2>${producto.nombre}</h2>
+                        <p>Precio: ${producto.precio} €</p>
+                    `;
+
+                    contenedor.appendChild(elemento);
+                }
+
+            } catch (error) {
+                console.error(error);
+
+                contenedor.innerHTML =
+                    "<p>No se pudieron cargar los productos.</p>";
+            }
+        }
+
+        cargarProductos();
+    </script>
+
+</body>
+</html>

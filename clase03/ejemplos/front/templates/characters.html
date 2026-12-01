@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mascotas</title>
+</head>
+
+<body>
+
+<h1>Mascotas</h1>
+
+<p>
+    Usuario: Alberto
+</p>
+
+<p>
+    <a href="/character/create">
+        Nuevo Character
+    </a>
+</p>
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>ID</th>
+            <th>Puntos de vida</th>
+            <th>Número de vidas</th>
+            <th>Daño por ataque</th>
+        </tr>
+    </thead>
+
+    <tbody>
+
+    {% for char in characters %}
+        <tr>
+            <td>{{ char.id }}</td>
+            <td>{{ char.hitpoints }}</td>
+            <td>{{ char.num_lives }}</td>
+            <td>{{ char.damage_per_attack }}</td>
+        </tr>
+    {% else %}
+        <tr>
+            <td colspan="4">
+                No hay Characters.
+            </td>
+        </tr>
+    {% endfor %}
+
+    </tbody>
+</table>
+
+</body>
+</html>

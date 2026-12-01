@@ -1,0 +1,5 @@
+Utilizaremos la imagen anterior para esta aplicación.
+
+1. Montar un docker compose con construcción de la aplicación app, la aplicación de JWT y un mongo. Ambas imagenes usan el mismo mongo,
+pero app necesita el volumen de clave publica anteriormente creado.
+2. Se debe de poder acceder a la vez a la aplicación de este ejercicio y a la de jwt.
