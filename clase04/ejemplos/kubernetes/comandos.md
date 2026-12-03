@@ -78,8 +78,14 @@ Un cluster de kubernetes se compone de dos tipos de nodos:
         kubectl config set-context --current --namespace=nginx-prueba
         kubectl run mi-nginx --image=nginx
         kubectl get pod mi-nginx -o wide
+        kubectl get pod mi-nginx -o yaml
+        kubectl get pod --show-labels 
         kubectl run alpine --image=alpine/curl:8.17.0 --command sleep infinity
         kubectl exec -it alpine -- sh  
+
+    Para agregar un tag:
+
+        kubectl label
 
 ### Services
 
